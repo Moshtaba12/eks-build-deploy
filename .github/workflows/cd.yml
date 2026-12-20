@@ -47,6 +47,8 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event.inputs.environment }}
     needs: build
     defaults:
       run:
@@ -70,8 +72,13 @@ jobs:
         AWS_REGION: ${{ secrets.AWS_REGION }}
         DEPLOY_ENV: ${{ inputs.environment }}
         IMAGE_TAG: ${{ github.sha }}
+
       run: |
-        aws eks update-kubeconfig --name ${{ secrets.EKS_CLUSTER }} --region ${{ secrets.AWS_REGION }}
+        aws eks update-kubeconfig \
+          --name "$EKS_CLUSTER" \
+          --region "$AWS_REGION"
+
         helm upgrade --install my-release . \
-          --set image.tag=${{ github.sha }} \
-          --set namespace=${{ github.event.inputs.environment }}
+          --namespace "default" \
+          --create-namespace \
+          --set image.tag="$IMAGE_TAG"
