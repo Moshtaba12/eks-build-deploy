@@ -1,0 +1,8 @@
+appName: python-web-app
+
+image:
+  repository: 700854484850.dkr.ecr.eu-west-2.amazonaws.com/python/eks
+  tag: latest
+  pullPolicy: IfNotPresent
+
+namespace: default
