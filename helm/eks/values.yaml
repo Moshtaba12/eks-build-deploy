@@ -1,7 +1,7 @@
-appName: python-web-app
+appName: Next.js-web-app
 
 image:
-  repository: 700854484850.dkr.ecr.eu-west-2.amazonaws.com/python/eks
+  repository: 700854484850.dkr.ecr.eu-west-2.amazonaws.com/nextjs/eks
   tag: latest
   pullPolicy: IfNotPresent
 
