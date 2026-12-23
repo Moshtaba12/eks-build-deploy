@@ -23,6 +23,10 @@ spec:
           ports:
             - containerPort: 3000
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          volumeMounts:
+            - name: secrets-store
+              mountPath: /mnt/secrets-store
+              readOnly: true
       livenessProbe:
         httpGet:
           path: /health
@@ -39,19 +43,11 @@ spec:
         requests:
           cpu: 250m
           memory: 512Mi
-      env:
-        - name: DB_USER
-          valueFrom:
-            secretKeyRef:
-              name: {{ .Values.appName }}-secrets
-              key: DB_USER
-        - name: DB_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: {{ .Values.appName }}-secrets
-              key: DB_PASSWORD
-        - name: DB_ENDPOINT
-          valueFrom:
-            secretKeyRef:
-              name: {{ .Values.appName }}-secrets
-              key: DB_ENDPOINT
+      volumes:
+        - name: secrets-store-inline
+          csi:
+            driver: secrets-store.csi.k8s.io
+            readOnly: true
+            volumeAttributes:
+              secretProviderClass: "{{ .Values.appName }}-secrets"
+
