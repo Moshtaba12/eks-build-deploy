@@ -1,4 +1,4 @@
-appName: Next.js-web-app
+appName: nextjs-web-app
 
 image:
   repository: 700854484850.dkr.ecr.eu-west-2.amazonaws.com/nextjs/eks
