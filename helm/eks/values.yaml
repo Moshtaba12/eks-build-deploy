@@ -6,3 +6,5 @@ image:
   pullPolicy: IfNotPresent
 
 namespace: default
+
+serviceName: nextjs-service

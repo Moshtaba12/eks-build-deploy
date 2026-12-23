@@ -16,6 +16,7 @@ spec:
       labels:
         app: {{ .Values.appName }}
     spec:
+      serviceAccountName: get-secret-sa
       containers:
         - name: {{ .Values.appName }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -38,3 +39,19 @@ spec:
         requests:
           cpu: 250m
           memory: 512Mi
+      env:
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.appName }}-secrets
+              key: DB_USER
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.appName }}-secrets
+              key: DB_PASSWORD
+        - name: DB_ENDPOINT
+          valueFrom:
+            secretKeyRef:
+              name: {{ .Values.appName }}-secrets
+              key: DB_ENDPOINT
