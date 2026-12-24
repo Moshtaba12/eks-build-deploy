@@ -4,10 +4,11 @@ metadata:
   name: {{ .Values.serviceName }}
   namespace: {{ .Values.namespace }}
 spec:
-    type: ClusterIP
+    type: NodePort
     selector:
         app: {{ .Values.appName }}
     ports:
         - protocol: TCP
           port: 80
           targetPort: 3000
+          nodePort: 30080

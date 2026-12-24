@@ -8,3 +8,9 @@ image:
 namespace: default
 
 serviceName: nextjs-service
+
+aws:
+  region: eu-west-2
+  accountId: 700854484850
+  targetGroupName: k8s-nextjs-app
+  targetGroupID: 4bbcb946b59a8e2e
