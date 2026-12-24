@@ -9,6 +9,3 @@ spec:
     port: 80
   targetGroupARN: arn:aws:elasticloadbalancing:{{ .Values.aws.region }}:{{ .Values.aws.accountId }}:targetgroup/{{ .Values.aws.targetGroupName }}/{{ .Values.aws.targetGroupID }}
   targetType: instance
-
-
-
