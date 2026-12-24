@@ -2,7 +2,6 @@ apiVersion: elbv2.k8s.aws/v1beta1
 kind: TargetGroupBinding
 metadata:
   name: {{ .Values.appName }}-tg-binding
-  namespace: {{ .Values.namespace }}
 spec:
   serviceRef:
     name: {{ .Values.serviceName }} # route traffic to the {{ .Values.serviceName }}
