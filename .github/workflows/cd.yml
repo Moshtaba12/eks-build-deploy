@@ -35,7 +35,7 @@ jobs:
     - name: Build and push Docker image
       uses: Moshtaba12/shared_actions/actions_build@main
       with:
-        context: ./nextapp
+        context: ./next-app
         image: "${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/nextjs/eks"
         image-tag: ${{ github.sha }}
 
