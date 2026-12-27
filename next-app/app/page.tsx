@@ -75,7 +75,7 @@ export default function HomePage() {
 
       <section className="hero">
         <p className="eyebrow">WELCOME</p>
-        <h1>Your website starts here.</h1>
+        <h1>Welcome to this useless home page</h1>
         <p className="intro">A clean, simple starting point for your next project.</p>
         <span className="hero-line" aria-hidden="true" />
       </section>
