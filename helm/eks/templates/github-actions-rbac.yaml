@@ -4,3 +4,8 @@ kind: Role
 metadata:
   name: github-actions-helm
   namespace: default
+
+rules:
+    - apiGroups: [""]
+        resources: ["pods", "services", "secrets"]
+        verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
