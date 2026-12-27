@@ -36,7 +36,7 @@ jobs:
       uses: Moshtaba12/shared_actions/actions_build@main
       with:
         context: ./nextapp
-        image: "${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.${{ secrets.AWS_REGION }}.amazonaws.com/nextjs/eks"
+        image: "nextjs/eks"
         image-tag: ${{ github.sha }}
 
   deploy:
